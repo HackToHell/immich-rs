@@ -1,0 +1,40 @@
+[package]
+name = "immich-api-assets"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+axum.workspace = true
+axum-extra.workspace = true
+base64.workspace = true
+bytes.workspace = true
+chrono.workspace = true
+futures.workspace = true
+hex.workspace = true
+http.workspace = true
+immich-api-core.workspace = true
+immich-assets.workspace = true
+immich-config.workspace = true
+immich-core.workspace = true
+immich-db.workspace = true
+immich-media.workspace = true
+immich-storage.workspace = true
+mime_guess.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha1.workspace = true
+sha2.workspace = true
+sqlx.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+utoipa.workspace = true
+utoipa-axum.workspace = true
+uuid.workspace = true
+
+[dev-dependencies]
+immich-testkit.workspace = true
+tower.workspace = true
+
+[lints]
+workspace = true

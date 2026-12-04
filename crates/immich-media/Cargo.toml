@@ -1,0 +1,33 @@
+[package]
+name = "immich-media"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+async-trait.workspace = true
+bytes.workspace = true
+chrono.workspace = true
+fast_image_resize.workspace = true
+image.workspace = true
+immich-core.workspace = true
+immich-db.workspace = true
+kamadak-exif.workspace = true
+mime_guess.workspace = true
+regex.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha1.workspace = true
+sha2.workspace = true
+sqlx.workspace = true
+thiserror.workspace = true
+thumbhash.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+uuid.workspace = true
+
+[dev-dependencies]
+immich-testkit.workspace = true
+
+[lints]
+workspace = true

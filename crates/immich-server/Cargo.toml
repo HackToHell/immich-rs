@@ -1,0 +1,58 @@
+[package]
+name = "immich-server"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "immich-rs"
+path = "src/main.rs"
+
+[dependencies]
+anyhow.workspace = true
+async-trait.workspace = true
+axum.workspace = true
+bytes.workspace = true
+chrono.workspace = true
+clap.workspace = true
+immich-ai.workspace = true
+immich-api-assets.workspace = true
+immich-api-auth.workspace = true
+immich-api-core.workspace = true
+immich-api-discovery.workspace = true
+immich-api-ops.workspace = true
+immich-api-sharing.workspace = true
+immich-assets.workspace = true
+immich-config.workspace = true
+immich-core.workspace = true
+immich-db.workspace = true
+immich-geo.workspace = true
+immich-media.workspace = true
+immich-sharing.workspace = true
+immich-storage.workspace = true
+immich-sync.workspace = true
+immich-workflow.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha1.workspace = true
+sha2.workspace = true
+socketioxide.workspace = true
+sqlx.workspace = true
+tokio.workspace = true
+tokio-util.workspace = true
+tower.workspace = true
+tower-http.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+utoipa.workspace = true
+utoipa-axum.workspace = true
+utoipa-swagger-ui.workspace = true
+uuid.workspace = true
+
+[dev-dependencies]
+http.workspace = true
+image.workspace = true
+immich-testkit.workspace = true
+
+[lints]
+workspace = true

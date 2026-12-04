@@ -1,0 +1,30 @@
+[package]
+name = "immich-sharing"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+argon2.workspace = true
+async-trait.workspace = true
+chrono.workspace = true
+half.workspace = true
+hex.workspace = true
+immich-core.workspace = true
+immich-db.workspace = true
+pgvector.workspace = true
+rand.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+sqlx.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+uuid.workspace = true
+
+[dev-dependencies]
+immich-testkit.workspace = true
+
+[lints]
+workspace = true

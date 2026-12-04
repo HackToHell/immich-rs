@@ -1,0 +1,106 @@
+# Drop-in Docker Compose Overlay for layering immich-rs onto an existing Immich deployment.
+#
+# Usage (from your existing Immich directory, or with -f pointing to your existing compose file):
+#   docker compose \
+#     -f /path/to/existing/immich/docker-compose.yml \
+#     -f /path/to/immich-rs/deploy/overlay/docker-compose.overlay.yml \
+#     --env-file /path/to/immich-rs/deploy/overlay/.env.overlay \
+#     up -d
+#
+# Safety guarantees:
+# 1. Existing Immich `UPLOAD_LOCATION` is mounted strictly READ-ONLY (`:ro`) into `immich-rs`.
+# 2. `immich-rs` connects to legacy Postgres using a least-privilege READ-ONLY role
+#    (`deploy/overlay/postgres/create-ro-user.sql`) + `default_transaction_read_only = on`.
+# 3. `immich-rs` keeps its own isolated PG17+pgvector database and writable volume for
+#    thumbnails, embeddings, face crops, HLS segments, albums, smart albums, groups, and sharing.
+# 4. `immich-gateway` (Nginx) exposes ONE single endpoint (`:2283`) so web, mobile, and CLI
+#    all work transparently while uploads stay on legacy Immich until you run `./promote.sh`.
+
+services:
+  # Unpublish legacy Immich's host port so all traffic enters through the single Nginx gateway
+  immich-server:
+    ports: !reset []
+    expose:
+      - "2283"
+
+  immich-rs-postgres:
+    image: pgvector/pgvector:pg17
+    container_name: immich_rs_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${IMMICH_RS_DB_USER:-immich_rs}
+      POSTGRES_PASSWORD: ${IMMICH_RS_DB_PASSWORD:-immich_rs_change_me}
+      POSTGRES_DB: ${IMMICH_RS_DB_NAME:-immich_rs}
+    volumes:
+      - immich_rs_pgdata:/var/lib/postgresql/data
+    command:
+      - postgres
+      - -c
+      - max_connections=200
+      - -c
+      - shared_buffers=512MB
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${IMMICH_RS_DB_USER:-immich_rs} -d ${IMMICH_RS_DB_NAME:-immich_rs}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  immich-rs:
+    build:
+      context: ../..
+      dockerfile: Dockerfile
+    image: immich-rs:2027
+    container_name: immich_rs_server
+    restart: unless-stopped
+    depends_on:
+      immich-rs-postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://${IMMICH_RS_DB_USER:-immich_rs}:${IMMICH_RS_DB_PASSWORD:-immich_rs_change_me}@immich-rs-postgres:5432/${IMMICH_RS_DB_NAME:-immich_rs}
+      IMMICH_BIND_ADDR: 0.0.0.0:2283
+      IMMICH_PUBLIC_URL: ${IMMICH_PUBLIC_URL:-http://localhost:2283}
+      # Writable volume owned exclusively by immich-rs (thumbs, face crops, HLS, backups, future uploads)
+      IMMICH_MEDIA_LOCATION: /data/immich-rs
+      # Reuse the existing Immich Machine Learning container!
+      IMMICH_ML_URL: ${IMMICH_ML_URL:-http://immich-machine-learning:3003}
+      IMMICH_ENABLE_WORKERS: "true"
+      IMMICH_LOG_LEVEL: ${IMMICH_LOG_LEVEL:-info}
+      IMMICH_LOG_FORMAT: ${IMMICH_LOG_FORMAT:-json}
+      # Strangler-Fig Read-Only Overlay settings
+      IMMICH_LEGACY_DATABASE_URL: ${IMMICH_LEGACY_DATABASE_URL}
+      IMMICH_LEGACY_RO_MOUNT: /mnt/legacy-immich
+      IMMICH_LEGACY_MEDIA_PREFIX: ${IMMICH_LEGACY_MEDIA_PREFIX:-/data}
+      IMMICH_OVERLAY_POLL_SECS: ${IMMICH_OVERLAY_POLL_SECS:-2}
+      IMMICH_OVERLAY_READONLY_STORAGE: "true"
+      IMMICH_OVERLAY_IMPORT_ALBUMS: ${IMMICH_OVERLAY_IMPORT_ALBUMS:-true}
+    volumes:
+      # STRICTLY READ-ONLY view of existing Immich upload/library storage
+      - ${UPLOAD_LOCATION}:/mnt/legacy-immich:ro
+      # Separate writable storage owned by immich-rs
+      - immich_rs_data:/data/immich-rs
+    expose:
+      - "2283"
+
+  immich-gateway:
+    image: nginx:1.27-alpine
+    container_name: immich_overlay_gateway
+    restart: unless-stopped
+    depends_on:
+      immich-rs:
+        condition: service_healthy
+    ports:
+      - "${IMMICH_GATEWAY_PORT:-2283}:2283"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./nginx/conf.d:/etc/nginx/conf.d:ro
+      # Active routing file swapped atomically by promote.sh (defaults to overlay.conf)
+      - ./nginx/active:/etc/nginx/active:ro
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:2283/gateway-healthz || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  immich_rs_pgdata:
+  immich_rs_data:

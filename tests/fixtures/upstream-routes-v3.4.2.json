@@ -1,0 +1,1724 @@
+[
+  {
+    "tag": "Activities",
+    "method": "GET",
+    "path": "/activities",
+    "operationId": "getActivities"
+  },
+  {
+    "tag": "Activities",
+    "method": "POST",
+    "path": "/activities",
+    "operationId": "createActivity"
+  },
+  {
+    "tag": "Activities",
+    "method": "GET",
+    "path": "/activities/statistics",
+    "operationId": "getActivityStatistics"
+  },
+  {
+    "tag": "Activities",
+    "method": "DELETE",
+    "path": "/activities/{id}",
+    "operationId": "deleteActivity"
+  },
+  {
+    "tag": "Authentication (admin)",
+    "method": "POST",
+    "path": "/admin/auth/unlink-all",
+    "operationId": "unlinkAllOAuthAccountsAdmin"
+  },
+  {
+    "tag": "Config (admin)",
+    "method": "GET",
+    "path": "/admin/config",
+    "operationId": "getAdminConfig"
+  },
+  {
+    "tag": "Config (admin)",
+    "method": "PUT",
+    "path": "/admin/config",
+    "operationId": "updateAdminConfig"
+  },
+  {
+    "tag": "Config (admin)",
+    "method": "GET",
+    "path": "/admin/config/defaults",
+    "operationId": "getAdminConfigDefaults"
+  },
+  {
+    "tag": "Database Backups (admin)",
+    "method": "DELETE",
+    "path": "/admin/database-backups",
+    "operationId": "deleteDatabaseBackup"
+  },
+  {
+    "tag": "Database Backups (admin)",
+    "method": "GET",
+    "path": "/admin/database-backups",
+    "operationId": "listDatabaseBackups"
+  },
+  {
+    "tag": "Database Backups (admin)",
+    "method": "POST",
+    "path": "/admin/database-backups/start-restore",
+    "operationId": "startDatabaseRestoreFlow"
+  },
+  {
+    "tag": "Database Backups (admin)",
+    "method": "POST",
+    "path": "/admin/database-backups/upload",
+    "operationId": "uploadDatabaseBackup"
+  },
+  {
+    "tag": "Database Backups (admin)",
+    "method": "GET",
+    "path": "/admin/database-backups/{filename}",
+    "operationId": "downloadDatabaseBackup"
+  },
+  {
+    "tag": "Maintenance (admin)",
+    "method": "GET",
+    "path": "/admin/integrity/report",
+    "operationId": "getIntegrityReport"
+  },
+  {
+    "tag": "Maintenance (admin)",
+    "method": "DELETE",
+    "path": "/admin/integrity/report/{id}",
+    "operationId": "deleteIntegrityReport"
+  },
+  {
+    "tag": "Maintenance (admin)",
+    "method": "GET",
+    "path": "/admin/integrity/report/{id}/file",
+    "operationId": "getIntegrityReportFile"
+  },
+  {
+    "tag": "Maintenance (admin)",
+    "method": "GET",
+    "path": "/admin/integrity/report/{type}/csv",
+    "operationId": "getIntegrityReportCsv"
+  },
+  {
+    "tag": "Maintenance (admin)",
+    "method": "GET",
+    "path": "/admin/integrity/summary",
+    "operationId": "getIntegrityReportSummary"
+  },
+  {
+    "tag": "Maintenance (admin)",
+    "method": "POST",
+    "path": "/admin/maintenance",
+    "operationId": "setMaintenanceMode"
+  },
+  {
+    "tag": "Maintenance (admin)",
+    "method": "GET",
+    "path": "/admin/maintenance/detect-install",
+    "operationId": "detectPriorInstall"
+  },
+  {
+    "tag": "Maintenance (admin)",
+    "method": "POST",
+    "path": "/admin/maintenance/login",
+    "operationId": "maintenanceLogin"
+  },
+  {
+    "tag": "Maintenance (admin)",
+    "method": "GET",
+    "path": "/admin/maintenance/status",
+    "operationId": "getMaintenanceStatus"
+  },
+  {
+    "tag": "Notifications (admin)",
+    "method": "POST",
+    "path": "/admin/notifications",
+    "operationId": "createNotification"
+  },
+  {
+    "tag": "Notifications (admin)",
+    "method": "POST",
+    "path": "/admin/notifications/templates/{name}",
+    "operationId": "getNotificationTemplateAdmin"
+  },
+  {
+    "tag": "Notifications (admin)",
+    "method": "POST",
+    "path": "/admin/notifications/test-email",
+    "operationId": "sendTestEmailAdmin"
+  },
+  {
+    "tag": "Users (admin)",
+    "method": "GET",
+    "path": "/admin/users",
+    "operationId": "searchUsersAdmin"
+  },
+  {
+    "tag": "Users (admin)",
+    "method": "POST",
+    "path": "/admin/users",
+    "operationId": "createUserAdmin"
+  },
+  {
+    "tag": "Users (admin)",
+    "method": "DELETE",
+    "path": "/admin/users/{id}",
+    "operationId": "deleteUserAdmin"
+  },
+  {
+    "tag": "Users (admin)",
+    "method": "GET",
+    "path": "/admin/users/{id}",
+    "operationId": "getUserAdmin"
+  },
+  {
+    "tag": "Users (admin)",
+    "method": "PUT",
+    "path": "/admin/users/{id}",
+    "operationId": "updateUserAdmin"
+  },
+  {
+    "tag": "Users (admin)",
+    "method": "GET",
+    "path": "/admin/users/{id}/calendar-heatmap",
+    "operationId": "getUserCalendarHeatmapAdmin"
+  },
+  {
+    "tag": "Users (admin)",
+    "method": "GET",
+    "path": "/admin/users/{id}/preferences",
+    "operationId": "getUserPreferencesAdmin"
+  },
+  {
+    "tag": "Users (admin)",
+    "method": "PUT",
+    "path": "/admin/users/{id}/preferences",
+    "operationId": "updateUserPreferencesAdmin"
+  },
+  {
+    "tag": "Users (admin)",
+    "method": "POST",
+    "path": "/admin/users/{id}/restore",
+    "operationId": "restoreUserAdmin"
+  },
+  {
+    "tag": "Users (admin)",
+    "method": "GET",
+    "path": "/admin/users/{id}/sessions",
+    "operationId": "getUserSessionsAdmin"
+  },
+  {
+    "tag": "Users (admin)",
+    "method": "GET",
+    "path": "/admin/users/{id}/statistics",
+    "operationId": "getUserStatisticsAdmin"
+  },
+  {
+    "tag": "Albums",
+    "method": "GET",
+    "path": "/albums",
+    "operationId": "getAllAlbums"
+  },
+  {
+    "tag": "Albums",
+    "method": "POST",
+    "path": "/albums",
+    "operationId": "createAlbum"
+  },
+  {
+    "tag": "Albums",
+    "method": "PUT",
+    "path": "/albums/assets",
+    "operationId": "addAssetsToAlbums"
+  },
+  {
+    "tag": "Albums",
+    "method": "GET",
+    "path": "/albums/statistics",
+    "operationId": "getAlbumStatistics"
+  },
+  {
+    "tag": "Albums",
+    "method": "DELETE",
+    "path": "/albums/{id}",
+    "operationId": "deleteAlbum"
+  },
+  {
+    "tag": "Albums",
+    "method": "GET",
+    "path": "/albums/{id}",
+    "operationId": "getAlbumInfo"
+  },
+  {
+    "tag": "Albums",
+    "method": "PATCH",
+    "path": "/albums/{id}",
+    "operationId": "updateAlbumInfo"
+  },
+  {
+    "tag": "Albums",
+    "method": "DELETE",
+    "path": "/albums/{id}/assets",
+    "operationId": "removeAssetFromAlbum"
+  },
+  {
+    "tag": "Albums",
+    "method": "PUT",
+    "path": "/albums/{id}/assets",
+    "operationId": "addAssetsToAlbum"
+  },
+  {
+    "tag": "Albums",
+    "method": "GET",
+    "path": "/albums/{id}/map-markers",
+    "operationId": "getAlbumMapMarkers"
+  },
+  {
+    "tag": "Albums",
+    "method": "DELETE",
+    "path": "/albums/{id}/user/{userId}",
+    "operationId": "removeUserFromAlbum"
+  },
+  {
+    "tag": "Albums",
+    "method": "PUT",
+    "path": "/albums/{id}/user/{userId}",
+    "operationId": "updateAlbumUser"
+  },
+  {
+    "tag": "Albums",
+    "method": "PUT",
+    "path": "/albums/{id}/users",
+    "operationId": "addUsersToAlbum"
+  },
+  {
+    "tag": "API keys",
+    "method": "GET",
+    "path": "/api-keys",
+    "operationId": "getApiKeys"
+  },
+  {
+    "tag": "API keys",
+    "method": "POST",
+    "path": "/api-keys",
+    "operationId": "createApiKey"
+  },
+  {
+    "tag": "API keys",
+    "method": "GET",
+    "path": "/api-keys/me",
+    "operationId": "getMyApiKey"
+  },
+  {
+    "tag": "API keys",
+    "method": "DELETE",
+    "path": "/api-keys/{id}",
+    "operationId": "deleteApiKey"
+  },
+  {
+    "tag": "API keys",
+    "method": "GET",
+    "path": "/api-keys/{id}",
+    "operationId": "getApiKey"
+  },
+  {
+    "tag": "API keys",
+    "method": "PUT",
+    "path": "/api-keys/{id}",
+    "operationId": "updateApiKey"
+  },
+  {
+    "tag": "API keys",
+    "method": "POST",
+    "path": "/api-keys/{id}/rotate",
+    "operationId": "rotateApiKey"
+  },
+  {
+    "tag": "Asset files",
+    "method": "GET",
+    "path": "/asset-files",
+    "operationId": "searchAssetFiles"
+  },
+  {
+    "tag": "Asset files",
+    "method": "DELETE",
+    "path": "/asset-files/{id}",
+    "operationId": "deleteAssetFile"
+  },
+  {
+    "tag": "Asset files",
+    "method": "GET",
+    "path": "/asset-files/{id}",
+    "operationId": "getAssetFile"
+  },
+  {
+    "tag": "Asset files",
+    "method": "GET",
+    "path": "/asset-files/{id}/download",
+    "operationId": "downloadAssetFile"
+  },
+  {
+    "tag": "Assets",
+    "method": "DELETE",
+    "path": "/assets",
+    "operationId": "deleteAssets"
+  },
+  {
+    "tag": "Assets",
+    "method": "POST",
+    "path": "/assets",
+    "operationId": "uploadAsset"
+  },
+  {
+    "tag": "Assets",
+    "method": "PUT",
+    "path": "/assets",
+    "operationId": "updateAssets"
+  },
+  {
+    "tag": "Assets",
+    "method": "POST",
+    "path": "/assets/bulk-upload-check",
+    "operationId": "checkBulkUpload"
+  },
+  {
+    "tag": "Assets",
+    "method": "PUT",
+    "path": "/assets/copy",
+    "operationId": "copyAsset"
+  },
+  {
+    "tag": "Assets",
+    "method": "POST",
+    "path": "/assets/jobs",
+    "operationId": "runAssetJobs"
+  },
+  {
+    "tag": "Assets",
+    "method": "DELETE",
+    "path": "/assets/metadata",
+    "operationId": "deleteBulkAssetMetadata"
+  },
+  {
+    "tag": "Assets",
+    "method": "PUT",
+    "path": "/assets/metadata",
+    "operationId": "updateBulkAssetMetadata"
+  },
+  {
+    "tag": "Assets",
+    "method": "GET",
+    "path": "/assets/statistics",
+    "operationId": "getAssetStatistics"
+  },
+  {
+    "tag": "Assets",
+    "method": "GET",
+    "path": "/assets/{id}",
+    "operationId": "getAssetInfo"
+  },
+  {
+    "tag": "Assets",
+    "method": "PUT",
+    "path": "/assets/{id}",
+    "operationId": "updateAsset"
+  },
+  {
+    "tag": "Assets",
+    "method": "DELETE",
+    "path": "/assets/{id}/edits",
+    "operationId": "removeAssetEdits"
+  },
+  {
+    "tag": "Assets",
+    "method": "GET",
+    "path": "/assets/{id}/edits",
+    "operationId": "getAssetEdits"
+  },
+  {
+    "tag": "Assets",
+    "method": "PUT",
+    "path": "/assets/{id}/edits",
+    "operationId": "editAsset"
+  },
+  {
+    "tag": "Assets",
+    "method": "GET",
+    "path": "/assets/{id}/metadata",
+    "operationId": "getAssetMetadata"
+  },
+  {
+    "tag": "Assets",
+    "method": "PUT",
+    "path": "/assets/{id}/metadata",
+    "operationId": "updateAssetMetadata"
+  },
+  {
+    "tag": "Assets",
+    "method": "DELETE",
+    "path": "/assets/{id}/metadata/{key}",
+    "operationId": "deleteAssetMetadata"
+  },
+  {
+    "tag": "Assets",
+    "method": "GET",
+    "path": "/assets/{id}/metadata/{key}",
+    "operationId": "getAssetMetadataByKey"
+  },
+  {
+    "tag": "Assets",
+    "method": "GET",
+    "path": "/assets/{id}/ocr",
+    "operationId": "getAssetOcr"
+  },
+  {
+    "tag": "Assets",
+    "method": "GET",
+    "path": "/assets/{id}/original",
+    "operationId": "downloadAsset"
+  },
+  {
+    "tag": "Assets",
+    "method": "GET",
+    "path": "/assets/{id}/thumbnail",
+    "operationId": "viewAsset"
+  },
+  {
+    "tag": "Assets",
+    "method": "GET",
+    "path": "/assets/{id}/video/playback",
+    "operationId": "playAssetVideo"
+  },
+  {
+    "tag": "Assets",
+    "method": "GET",
+    "path": "/assets/{id}/video/stream/main.m3u8",
+    "operationId": "getMainPlaylist"
+  },
+  {
+    "tag": "Assets",
+    "method": "DELETE",
+    "path": "/assets/{id}/video/stream/{sessionId}",
+    "operationId": "endSession"
+  },
+  {
+    "tag": "Assets",
+    "method": "GET",
+    "path": "/assets/{id}/video/stream/{sessionId}/{variantIndex}/playlist.m3u8",
+    "operationId": "getMediaPlaylist"
+  },
+  {
+    "tag": "Assets",
+    "method": "GET",
+    "path": "/assets/{id}/video/stream/{sessionId}/{variantIndex}/{filename}",
+    "operationId": "getSegment"
+  },
+  {
+    "tag": "Authentication",
+    "method": "POST",
+    "path": "/auth/admin-sign-up",
+    "operationId": "signUpAdmin"
+  },
+  {
+    "tag": "Authentication",
+    "method": "POST",
+    "path": "/auth/change-password",
+    "operationId": "changePassword"
+  },
+  {
+    "tag": "Authentication",
+    "method": "POST",
+    "path": "/auth/login",
+    "operationId": "login"
+  },
+  {
+    "tag": "Authentication",
+    "method": "POST",
+    "path": "/auth/logout",
+    "operationId": "logout"
+  },
+  {
+    "tag": "Authentication",
+    "method": "DELETE",
+    "path": "/auth/pin-code",
+    "operationId": "resetPinCode"
+  },
+  {
+    "tag": "Authentication",
+    "method": "POST",
+    "path": "/auth/pin-code",
+    "operationId": "setupPinCode"
+  },
+  {
+    "tag": "Authentication",
+    "method": "PUT",
+    "path": "/auth/pin-code",
+    "operationId": "changePinCode"
+  },
+  {
+    "tag": "Authentication",
+    "method": "POST",
+    "path": "/auth/session/lock",
+    "operationId": "lockAuthSession"
+  },
+  {
+    "tag": "Authentication",
+    "method": "POST",
+    "path": "/auth/session/unlock",
+    "operationId": "unlockAuthSession"
+  },
+  {
+    "tag": "Authentication",
+    "method": "GET",
+    "path": "/auth/status",
+    "operationId": "getAuthStatus"
+  },
+  {
+    "tag": "Authentication",
+    "method": "POST",
+    "path": "/auth/validateToken",
+    "operationId": "validateAccessToken"
+  },
+  {
+    "tag": "Cluster groups",
+    "method": "GET",
+    "path": "/cluster-groups/requests",
+    "operationId": "getClusterGroupRequests"
+  },
+  {
+    "tag": "Cluster groups",
+    "method": "DELETE",
+    "path": "/cluster-groups/requests/{id}",
+    "operationId": "deleteClusterGroupRequest"
+  },
+  {
+    "tag": "Cluster groups",
+    "method": "POST",
+    "path": "/cluster-groups/requests/{id}/accept",
+    "operationId": "acceptClusterGroupRequest"
+  },
+  {
+    "tag": "Cluster groups",
+    "method": "POST",
+    "path": "/cluster-groups/{id}/leave",
+    "operationId": "leaveClusterGroup"
+  },
+  {
+    "tag": "Cluster groups",
+    "method": "POST",
+    "path": "/cluster-groups/{id}/regenerate-people",
+    "operationId": "clusterGroupRegeneratePeople"
+  },
+  {
+    "tag": "Cluster groups",
+    "method": "GET",
+    "path": "/cluster-groups/{id}/requests",
+    "operationId": "getClusterGroupRequestsForGroup"
+  },
+  {
+    "tag": "Cluster groups",
+    "method": "PUT",
+    "path": "/cluster-groups/{id}/requests",
+    "operationId": "createClusterGroupRequest"
+  },
+  {
+    "tag": "Cluster groups",
+    "method": "GET",
+    "path": "/cluster-groups/{id}/users",
+    "operationId": "getClusterGroupUsers"
+  },
+  {
+    "tag": "Config (user)",
+    "method": "GET",
+    "path": "/config",
+    "operationId": "getUserConfig"
+  },
+  {
+    "tag": "Config (user)",
+    "method": "GET",
+    "path": "/config/defaults",
+    "operationId": "getUserConfigDefaults"
+  },
+  {
+    "tag": "Download",
+    "method": "POST",
+    "path": "/download/archive",
+    "operationId": "downloadArchive"
+  },
+  {
+    "tag": "Download",
+    "method": "POST",
+    "path": "/download/info",
+    "operationId": "getDownloadInfo"
+  },
+  {
+    "tag": "Duplicates",
+    "method": "DELETE",
+    "path": "/duplicates",
+    "operationId": "deleteDuplicates"
+  },
+  {
+    "tag": "Duplicates",
+    "method": "GET",
+    "path": "/duplicates",
+    "operationId": "getAssetDuplicates"
+  },
+  {
+    "tag": "Duplicates",
+    "method": "POST",
+    "path": "/duplicates/resolve",
+    "operationId": "resolveDuplicates"
+  },
+  {
+    "tag": "Duplicates",
+    "method": "DELETE",
+    "path": "/duplicates/{id}",
+    "operationId": "deleteDuplicate"
+  },
+  {
+    "tag": "Faces",
+    "method": "GET",
+    "path": "/faces",
+    "operationId": "getFaces"
+  },
+  {
+    "tag": "Faces",
+    "method": "POST",
+    "path": "/faces",
+    "operationId": "createFace"
+  },
+  {
+    "tag": "Faces",
+    "method": "DELETE",
+    "path": "/faces/{id}",
+    "operationId": "deleteFace"
+  },
+  {
+    "tag": "Faces",
+    "method": "PUT",
+    "path": "/faces/{id}",
+    "operationId": "reassignFacesById"
+  },
+  {
+    "tag": "Jobs",
+    "method": "GET",
+    "path": "/jobs",
+    "operationId": "getQueuesLegacy"
+  },
+  {
+    "tag": "Jobs",
+    "method": "POST",
+    "path": "/jobs",
+    "operationId": "createJob"
+  },
+  {
+    "tag": "Jobs",
+    "method": "PUT",
+    "path": "/jobs/{name}",
+    "operationId": "runQueueCommandLegacy"
+  },
+  {
+    "tag": "Libraries",
+    "method": "GET",
+    "path": "/libraries",
+    "operationId": "getAllLibraries"
+  },
+  {
+    "tag": "Libraries",
+    "method": "POST",
+    "path": "/libraries",
+    "operationId": "createLibrary"
+  },
+  {
+    "tag": "Libraries",
+    "method": "DELETE",
+    "path": "/libraries/{id}",
+    "operationId": "deleteLibrary"
+  },
+  {
+    "tag": "Libraries",
+    "method": "GET",
+    "path": "/libraries/{id}",
+    "operationId": "getLibrary"
+  },
+  {
+    "tag": "Libraries",
+    "method": "PUT",
+    "path": "/libraries/{id}",
+    "operationId": "updateLibrary"
+  },
+  {
+    "tag": "Libraries",
+    "method": "POST",
+    "path": "/libraries/{id}/scan",
+    "operationId": "scanLibrary"
+  },
+  {
+    "tag": "Libraries",
+    "method": "GET",
+    "path": "/libraries/{id}/statistics",
+    "operationId": "getLibraryStatistics"
+  },
+  {
+    "tag": "Libraries",
+    "method": "POST",
+    "path": "/libraries/{id}/validate",
+    "operationId": "validate"
+  },
+  {
+    "tag": "Map",
+    "method": "GET",
+    "path": "/map/markers",
+    "operationId": "getMapMarkers"
+  },
+  {
+    "tag": "Map",
+    "method": "GET",
+    "path": "/map/reverse-geocode",
+    "operationId": "reverseGeocode"
+  },
+  {
+    "tag": "Memories",
+    "method": "GET",
+    "path": "/memories",
+    "operationId": "searchMemories"
+  },
+  {
+    "tag": "Memories",
+    "method": "POST",
+    "path": "/memories",
+    "operationId": "createMemory"
+  },
+  {
+    "tag": "Memories",
+    "method": "GET",
+    "path": "/memories/statistics",
+    "operationId": "memoriesStatistics"
+  },
+  {
+    "tag": "Memories",
+    "method": "DELETE",
+    "path": "/memories/{id}",
+    "operationId": "deleteMemory"
+  },
+  {
+    "tag": "Memories",
+    "method": "GET",
+    "path": "/memories/{id}",
+    "operationId": "getMemory"
+  },
+  {
+    "tag": "Memories",
+    "method": "PUT",
+    "path": "/memories/{id}",
+    "operationId": "updateMemory"
+  },
+  {
+    "tag": "Memories",
+    "method": "DELETE",
+    "path": "/memories/{id}/assets",
+    "operationId": "removeMemoryAssets"
+  },
+  {
+    "tag": "Memories",
+    "method": "PUT",
+    "path": "/memories/{id}/assets",
+    "operationId": "addMemoryAssets"
+  },
+  {
+    "tag": "Notifications",
+    "method": "DELETE",
+    "path": "/notifications",
+    "operationId": "deleteNotifications"
+  },
+  {
+    "tag": "Notifications",
+    "method": "GET",
+    "path": "/notifications",
+    "operationId": "getNotifications"
+  },
+  {
+    "tag": "Notifications",
+    "method": "PUT",
+    "path": "/notifications",
+    "operationId": "updateNotifications"
+  },
+  {
+    "tag": "Notifications",
+    "method": "DELETE",
+    "path": "/notifications/{id}",
+    "operationId": "deleteNotification"
+  },
+  {
+    "tag": "Notifications",
+    "method": "GET",
+    "path": "/notifications/{id}",
+    "operationId": "getNotification"
+  },
+  {
+    "tag": "Notifications",
+    "method": "PUT",
+    "path": "/notifications/{id}",
+    "operationId": "updateNotification"
+  },
+  {
+    "tag": "Authentication",
+    "method": "POST",
+    "path": "/oauth/authorize",
+    "operationId": "startOAuth"
+  },
+  {
+    "tag": "Authentication",
+    "method": "POST",
+    "path": "/oauth/backchannel-logout",
+    "operationId": "logoutOAuth"
+  },
+  {
+    "tag": "Authentication",
+    "method": "POST",
+    "path": "/oauth/callback",
+    "operationId": "finishOAuth"
+  },
+  {
+    "tag": "Authentication",
+    "method": "POST",
+    "path": "/oauth/link",
+    "operationId": "linkOAuthAccount"
+  },
+  {
+    "tag": "Authentication",
+    "method": "GET",
+    "path": "/oauth/mobile-redirect",
+    "operationId": "redirectOAuthToMobile"
+  },
+  {
+    "tag": "Authentication",
+    "method": "POST",
+    "path": "/oauth/unlink",
+    "operationId": "unlinkOAuthAccount"
+  },
+  {
+    "tag": "Partners",
+    "method": "GET",
+    "path": "/partners",
+    "operationId": "getPartners"
+  },
+  {
+    "tag": "Partners",
+    "method": "POST",
+    "path": "/partners",
+    "operationId": "createPartner"
+  },
+  {
+    "tag": "Partners",
+    "method": "DELETE",
+    "path": "/partners/{id}",
+    "operationId": "removePartner"
+  },
+  {
+    "tag": "Partners",
+    "method": "POST",
+    "path": "/partners/{id}",
+    "operationId": "createPartnerDeprecated"
+  },
+  {
+    "tag": "Partners",
+    "method": "PUT",
+    "path": "/partners/{id}",
+    "operationId": "updatePartner"
+  },
+  {
+    "tag": "Passkeys",
+    "method": "GET",
+    "path": "/passkeys",
+    "operationId": "searchPasskeys"
+  },
+  {
+    "tag": "Passkeys",
+    "method": "POST",
+    "path": "/passkeys/authentication/finish",
+    "operationId": "finishAuthentication"
+  },
+  {
+    "tag": "Passkeys",
+    "method": "POST",
+    "path": "/passkeys/authentication/start",
+    "operationId": "startAuthentication"
+  },
+  {
+    "tag": "Passkeys",
+    "method": "POST",
+    "path": "/passkeys/registration/finish",
+    "operationId": "finishRegistration"
+  },
+  {
+    "tag": "Passkeys",
+    "method": "POST",
+    "path": "/passkeys/registration/start",
+    "operationId": "startRegistration"
+  },
+  {
+    "tag": "Passkeys",
+    "method": "DELETE",
+    "path": "/passkeys/{id}",
+    "operationId": "deletePasskey"
+  },
+  {
+    "tag": "Passkeys",
+    "method": "GET",
+    "path": "/passkeys/{id}",
+    "operationId": "getPasskey"
+  },
+  {
+    "tag": "Passkeys",
+    "method": "PATCH",
+    "path": "/passkeys/{id}",
+    "operationId": "updatePasskey"
+  },
+  {
+    "tag": "People",
+    "method": "DELETE",
+    "path": "/people",
+    "operationId": "deletePeople"
+  },
+  {
+    "tag": "People",
+    "method": "GET",
+    "path": "/people",
+    "operationId": "getAllPeople"
+  },
+  {
+    "tag": "People",
+    "method": "POST",
+    "path": "/people",
+    "operationId": "createPerson"
+  },
+  {
+    "tag": "People",
+    "method": "PUT",
+    "path": "/people",
+    "operationId": "updatePeople"
+  },
+  {
+    "tag": "People",
+    "method": "POST",
+    "path": "/people/merge",
+    "operationId": "mergePeople"
+  },
+  {
+    "tag": "People",
+    "method": "DELETE",
+    "path": "/people/users",
+    "operationId": "removeUsersFromPeople"
+  },
+  {
+    "tag": "People",
+    "method": "GET",
+    "path": "/people/users",
+    "operationId": "getUsersForPeople"
+  },
+  {
+    "tag": "People",
+    "method": "PUT",
+    "path": "/people/users",
+    "operationId": "upsertPeopleUsers"
+  },
+  {
+    "tag": "People",
+    "method": "DELETE",
+    "path": "/people/{id}",
+    "operationId": "deletePerson"
+  },
+  {
+    "tag": "People",
+    "method": "GET",
+    "path": "/people/{id}",
+    "operationId": "getPerson"
+  },
+  {
+    "tag": "People",
+    "method": "PUT",
+    "path": "/people/{id}",
+    "operationId": "updatePerson"
+  },
+  {
+    "tag": "People",
+    "method": "POST",
+    "path": "/people/{id}/merge",
+    "operationId": "mergePersonLegacy"
+  },
+  {
+    "tag": "People",
+    "method": "PUT",
+    "path": "/people/{id}/reassign",
+    "operationId": "reassignFaces"
+  },
+  {
+    "tag": "People",
+    "method": "GET",
+    "path": "/people/{id}/statistics",
+    "operationId": "getPersonStatistics"
+  },
+  {
+    "tag": "People",
+    "method": "GET",
+    "path": "/people/{id}/thumbnail",
+    "operationId": "getPersonThumbnail"
+  },
+  {
+    "tag": "Plugins",
+    "method": "GET",
+    "path": "/plugins",
+    "operationId": "searchPlugins"
+  },
+  {
+    "tag": "Plugins",
+    "method": "GET",
+    "path": "/plugins/methods",
+    "operationId": "searchPluginMethods"
+  },
+  {
+    "tag": "Plugins",
+    "method": "GET",
+    "path": "/plugins/templates",
+    "operationId": "searchPluginTemplates"
+  },
+  {
+    "tag": "Plugins",
+    "method": "GET",
+    "path": "/plugins/{id}",
+    "operationId": "getPlugin"
+  },
+  {
+    "tag": "Config (public)",
+    "method": "GET",
+    "path": "/public/config",
+    "operationId": "getPublicConfig"
+  },
+  {
+    "tag": "Config (public)",
+    "method": "GET",
+    "path": "/public/config/defaults",
+    "operationId": "getPublicConfigDefaults"
+  },
+  {
+    "tag": "Queues",
+    "method": "GET",
+    "path": "/queues",
+    "operationId": "getQueues"
+  },
+  {
+    "tag": "Queues",
+    "method": "GET",
+    "path": "/queues/{name}",
+    "operationId": "getQueue"
+  },
+  {
+    "tag": "Queues",
+    "method": "PUT",
+    "path": "/queues/{name}",
+    "operationId": "updateQueue"
+  },
+  {
+    "tag": "Queues",
+    "method": "DELETE",
+    "path": "/queues/{name}/jobs",
+    "operationId": "emptyQueue"
+  },
+  {
+    "tag": "Queues",
+    "method": "GET",
+    "path": "/queues/{name}/jobs",
+    "operationId": "getQueueJobs"
+  },
+  {
+    "tag": "Search",
+    "method": "GET",
+    "path": "/search/cities",
+    "operationId": "getAssetsByCity"
+  },
+  {
+    "tag": "Search",
+    "method": "GET",
+    "path": "/search/explore",
+    "operationId": "getExploreData"
+  },
+  {
+    "tag": "Search",
+    "method": "POST",
+    "path": "/search/large-assets",
+    "operationId": "searchLargeAssets"
+  },
+  {
+    "tag": "Search",
+    "method": "POST",
+    "path": "/search/metadata",
+    "operationId": "searchAssets"
+  },
+  {
+    "tag": "Search",
+    "method": "GET",
+    "path": "/search/person",
+    "operationId": "searchPerson"
+  },
+  {
+    "tag": "Search",
+    "method": "GET",
+    "path": "/search/places",
+    "operationId": "searchPlaces"
+  },
+  {
+    "tag": "Search",
+    "method": "POST",
+    "path": "/search/random",
+    "operationId": "searchRandom"
+  },
+  {
+    "tag": "Search",
+    "method": "POST",
+    "path": "/search/smart",
+    "operationId": "searchSmart"
+  },
+  {
+    "tag": "Search",
+    "method": "POST",
+    "path": "/search/statistics",
+    "operationId": "searchAssetStatistics"
+  },
+  {
+    "tag": "Search",
+    "method": "GET",
+    "path": "/search/suggestions",
+    "operationId": "getSearchSuggestions"
+  },
+  {
+    "tag": "Server",
+    "method": "GET",
+    "path": "/server/about",
+    "operationId": "getAboutInfo"
+  },
+  {
+    "tag": "Server",
+    "method": "GET",
+    "path": "/server/apk-links",
+    "operationId": "getApkLinks"
+  },
+  {
+    "tag": "Server",
+    "method": "GET",
+    "path": "/server/config",
+    "operationId": "getServerConfig"
+  },
+  {
+    "tag": "Server",
+    "method": "GET",
+    "path": "/server/features",
+    "operationId": "getServerFeatures"
+  },
+  {
+    "tag": "Server",
+    "method": "DELETE",
+    "path": "/server/license",
+    "operationId": "deleteServerLicense"
+  },
+  {
+    "tag": "Server",
+    "method": "GET",
+    "path": "/server/license",
+    "operationId": "getServerLicense"
+  },
+  {
+    "tag": "Server",
+    "method": "PUT",
+    "path": "/server/license",
+    "operationId": "setServerLicense"
+  },
+  {
+    "tag": "Server",
+    "method": "GET",
+    "path": "/server/media-types",
+    "operationId": "getSupportedMediaTypes"
+  },
+  {
+    "tag": "Server",
+    "method": "GET",
+    "path": "/server/ping",
+    "operationId": "pingServer"
+  },
+  {
+    "tag": "Server",
+    "method": "GET",
+    "path": "/server/statistics",
+    "operationId": "getServerStatistics"
+  },
+  {
+    "tag": "Server",
+    "method": "GET",
+    "path": "/server/storage",
+    "operationId": "getStorage"
+  },
+  {
+    "tag": "Server",
+    "method": "GET",
+    "path": "/server/version",
+    "operationId": "getServerVersion"
+  },
+  {
+    "tag": "Server",
+    "method": "GET",
+    "path": "/server/version-check",
+    "operationId": "getVersionCheck"
+  },
+  {
+    "tag": "Server",
+    "method": "GET",
+    "path": "/server/version-history",
+    "operationId": "getVersionHistory"
+  },
+  {
+    "tag": "Sessions",
+    "method": "DELETE",
+    "path": "/sessions",
+    "operationId": "deleteAllSessions"
+  },
+  {
+    "tag": "Sessions",
+    "method": "GET",
+    "path": "/sessions",
+    "operationId": "getSessions"
+  },
+  {
+    "tag": "Sessions",
+    "method": "POST",
+    "path": "/sessions",
+    "operationId": "createSession"
+  },
+  {
+    "tag": "Sessions",
+    "method": "DELETE",
+    "path": "/sessions/{id}",
+    "operationId": "deleteSession"
+  },
+  {
+    "tag": "Sessions",
+    "method": "PUT",
+    "path": "/sessions/{id}",
+    "operationId": "updateSession"
+  },
+  {
+    "tag": "Sessions",
+    "method": "POST",
+    "path": "/sessions/{id}/lock",
+    "operationId": "lockSession"
+  },
+  {
+    "tag": "Shared links",
+    "method": "GET",
+    "path": "/shared-links",
+    "operationId": "getAllSharedLinks"
+  },
+  {
+    "tag": "Shared links",
+    "method": "POST",
+    "path": "/shared-links",
+    "operationId": "createSharedLink"
+  },
+  {
+    "tag": "Shared links",
+    "method": "POST",
+    "path": "/shared-links/login",
+    "operationId": "sharedLinkLogin"
+  },
+  {
+    "tag": "Shared links",
+    "method": "GET",
+    "path": "/shared-links/me",
+    "operationId": "getMySharedLink"
+  },
+  {
+    "tag": "Shared links",
+    "method": "DELETE",
+    "path": "/shared-links/{id}",
+    "operationId": "removeSharedLink"
+  },
+  {
+    "tag": "Shared links",
+    "method": "GET",
+    "path": "/shared-links/{id}",
+    "operationId": "getSharedLinkById"
+  },
+  {
+    "tag": "Shared links",
+    "method": "PATCH",
+    "path": "/shared-links/{id}",
+    "operationId": "updateSharedLink"
+  },
+  {
+    "tag": "Shared links",
+    "method": "DELETE",
+    "path": "/shared-links/{id}/assets",
+    "operationId": "removeSharedLinkAssets"
+  },
+  {
+    "tag": "Shared links",
+    "method": "PUT",
+    "path": "/shared-links/{id}/assets",
+    "operationId": "addSharedLinkAssets"
+  },
+  {
+    "tag": "Stacks",
+    "method": "DELETE",
+    "path": "/stacks",
+    "operationId": "deleteStacks"
+  },
+  {
+    "tag": "Stacks",
+    "method": "GET",
+    "path": "/stacks",
+    "operationId": "searchStacks"
+  },
+  {
+    "tag": "Stacks",
+    "method": "POST",
+    "path": "/stacks",
+    "operationId": "createStack"
+  },
+  {
+    "tag": "Stacks",
+    "method": "DELETE",
+    "path": "/stacks/{id}",
+    "operationId": "deleteStack"
+  },
+  {
+    "tag": "Stacks",
+    "method": "GET",
+    "path": "/stacks/{id}",
+    "operationId": "getStack"
+  },
+  {
+    "tag": "Stacks",
+    "method": "PUT",
+    "path": "/stacks/{id}",
+    "operationId": "updateStack"
+  },
+  {
+    "tag": "Stacks",
+    "method": "DELETE",
+    "path": "/stacks/{id}/assets/{assetId}",
+    "operationId": "removeAssetFromStack"
+  },
+  {
+    "tag": "Sync",
+    "method": "DELETE",
+    "path": "/sync/ack",
+    "operationId": "deleteSyncAck"
+  },
+  {
+    "tag": "Sync",
+    "method": "GET",
+    "path": "/sync/ack",
+    "operationId": "getSyncAck"
+  },
+  {
+    "tag": "Sync",
+    "method": "POST",
+    "path": "/sync/ack",
+    "operationId": "sendSyncAck"
+  },
+  {
+    "tag": "Sync",
+    "method": "POST",
+    "path": "/sync/stream",
+    "operationId": "getSyncStream"
+  },
+  {
+    "tag": "System config",
+    "method": "GET",
+    "path": "/system-config",
+    "operationId": "getConfig"
+  },
+  {
+    "tag": "System config",
+    "method": "PUT",
+    "path": "/system-config",
+    "operationId": "updateConfig"
+  },
+  {
+    "tag": "System config",
+    "method": "GET",
+    "path": "/system-config/defaults",
+    "operationId": "getConfigDefaults"
+  },
+  {
+    "tag": "System config",
+    "method": "GET",
+    "path": "/system-config/storage-template-options",
+    "operationId": "getStorageTemplateOptions"
+  },
+  {
+    "tag": "System metadata",
+    "method": "GET",
+    "path": "/system-metadata/admin-onboarding",
+    "operationId": "getAdminOnboarding"
+  },
+  {
+    "tag": "System metadata",
+    "method": "POST",
+    "path": "/system-metadata/admin-onboarding",
+    "operationId": "updateAdminOnboarding"
+  },
+  {
+    "tag": "System metadata",
+    "method": "GET",
+    "path": "/system-metadata/reverse-geocoding-state",
+    "operationId": "getReverseGeocodingState"
+  },
+  {
+    "tag": "System metadata",
+    "method": "GET",
+    "path": "/system-metadata/version-check-state",
+    "operationId": "getVersionCheckState"
+  },
+  {
+    "tag": "Tags",
+    "method": "GET",
+    "path": "/tags",
+    "operationId": "getAllTags"
+  },
+  {
+    "tag": "Tags",
+    "method": "POST",
+    "path": "/tags",
+    "operationId": "createTag"
+  },
+  {
+    "tag": "Tags",
+    "method": "PUT",
+    "path": "/tags",
+    "operationId": "upsertTags"
+  },
+  {
+    "tag": "Tags",
+    "method": "PUT",
+    "path": "/tags/assets",
+    "operationId": "bulkTagAssets"
+  },
+  {
+    "tag": "Tags",
+    "method": "DELETE",
+    "path": "/tags/{id}",
+    "operationId": "deleteTag"
+  },
+  {
+    "tag": "Tags",
+    "method": "GET",
+    "path": "/tags/{id}",
+    "operationId": "getTagById"
+  },
+  {
+    "tag": "Tags",
+    "method": "PUT",
+    "path": "/tags/{id}",
+    "operationId": "updateTag"
+  },
+  {
+    "tag": "Tags",
+    "method": "DELETE",
+    "path": "/tags/{id}/assets",
+    "operationId": "untagAssets"
+  },
+  {
+    "tag": "Tags",
+    "method": "PUT",
+    "path": "/tags/{id}/assets",
+    "operationId": "tagAssets"
+  },
+  {
+    "tag": "Timeline",
+    "method": "GET",
+    "path": "/timeline/bucket",
+    "operationId": "getTimeBucket"
+  },
+  {
+    "tag": "Timeline",
+    "method": "GET",
+    "path": "/timeline/buckets",
+    "operationId": "getTimeBuckets"
+  },
+  {
+    "tag": "Trash",
+    "method": "POST",
+    "path": "/trash/empty",
+    "operationId": "emptyTrash"
+  },
+  {
+    "tag": "Trash",
+    "method": "POST",
+    "path": "/trash/restore",
+    "operationId": "restoreTrash"
+  },
+  {
+    "tag": "Trash",
+    "method": "POST",
+    "path": "/trash/restore/assets",
+    "operationId": "restoreAssets"
+  },
+  {
+    "tag": "Users",
+    "method": "GET",
+    "path": "/users",
+    "operationId": "searchUsers"
+  },
+  {
+    "tag": "Users",
+    "method": "GET",
+    "path": "/users/me",
+    "operationId": "getMyUser"
+  },
+  {
+    "tag": "Users",
+    "method": "PUT",
+    "path": "/users/me",
+    "operationId": "updateMyUser"
+  },
+  {
+    "tag": "Users",
+    "method": "GET",
+    "path": "/users/me/calendar-heatmap",
+    "operationId": "getMyCalendarHeatmap"
+  },
+  {
+    "tag": "Users",
+    "method": "DELETE",
+    "path": "/users/me/license",
+    "operationId": "deleteUserLicense"
+  },
+  {
+    "tag": "Users",
+    "method": "GET",
+    "path": "/users/me/license",
+    "operationId": "getUserLicense"
+  },
+  {
+    "tag": "Users",
+    "method": "PUT",
+    "path": "/users/me/license",
+    "operationId": "setUserLicense"
+  },
+  {
+    "tag": "Users",
+    "method": "DELETE",
+    "path": "/users/me/onboarding",
+    "operationId": "deleteUserOnboarding"
+  },
+  {
+    "tag": "Users",
+    "method": "GET",
+    "path": "/users/me/onboarding",
+    "operationId": "getUserOnboarding"
+  },
+  {
+    "tag": "Users",
+    "method": "PUT",
+    "path": "/users/me/onboarding",
+    "operationId": "setUserOnboarding"
+  },
+  {
+    "tag": "Users",
+    "method": "GET",
+    "path": "/users/me/preferences",
+    "operationId": "getMyPreferences"
+  },
+  {
+    "tag": "Users",
+    "method": "PUT",
+    "path": "/users/me/preferences",
+    "operationId": "updateMyPreferences"
+  },
+  {
+    "tag": "Users",
+    "method": "DELETE",
+    "path": "/users/profile-image",
+    "operationId": "deleteProfileImage"
+  },
+  {
+    "tag": "Users",
+    "method": "POST",
+    "path": "/users/profile-image",
+    "operationId": "createProfileImage"
+  },
+  {
+    "tag": "Users",
+    "method": "GET",
+    "path": "/users/{id}",
+    "operationId": "getUser"
+  },
+  {
+    "tag": "Users",
+    "method": "GET",
+    "path": "/users/{id}/profile-image",
+    "operationId": "getProfileImage"
+  },
+  {
+    "tag": "Views",
+    "method": "GET",
+    "path": "/view/folder",
+    "operationId": "getAssetsByOriginalPath"
+  },
+  {
+    "tag": "Views",
+    "method": "GET",
+    "path": "/view/folder/unique-paths",
+    "operationId": "getUniqueOriginalPaths"
+  },
+  {
+    "tag": "Workflows",
+    "method": "GET",
+    "path": "/workflows",
+    "operationId": "searchWorkflows"
+  },
+  {
+    "tag": "Workflows",
+    "method": "POST",
+    "path": "/workflows",
+    "operationId": "createWorkflow"
+  },
+  {
+    "tag": "Workflows",
+    "method": "GET",
+    "path": "/workflows/triggers",
+    "operationId": "getWorkflowTriggers"
+  },
+  {
+    "tag": "Workflows",
+    "method": "DELETE",
+    "path": "/workflows/{id}",
+    "operationId": "deleteWorkflow"
+  },
+  {
+    "tag": "Workflows",
+    "method": "GET",
+    "path": "/workflows/{id}",
+    "operationId": "getWorkflow"
+  },
+  {
+    "tag": "Workflows",
+    "method": "PUT",
+    "path": "/workflows/{id}",
+    "operationId": "updateWorkflow"
+  },
+  {
+    "tag": "Workflows",
+    "method": "GET",
+    "path": "/workflows/{id}/logs",
+    "operationId": "getWorkflowLogs"
+  },
+  {
+    "tag": "Workflows",
+    "method": "GET",
+    "path": "/workflows/{id}/share",
+    "operationId": "getWorkflowForShare"
+  }
+]

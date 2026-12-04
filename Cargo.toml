@@ -1,0 +1,122 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/immich-core",
+    "crates/immich-config",
+    "crates/immich-db",
+    "crates/immich-api-core",
+    "crates/immich-testkit",
+    "crates/immich-storage",
+    "crates/immich-media",
+    "crates/immich-assets",
+    "crates/immich-ai",
+    "crates/immich-geo",
+    "crates/immich-sharing",
+    "crates/immich-workflow",
+    "crates/immich-sync",
+    "crates/immich-api-auth",
+    "crates/immich-api-assets",
+    "crates/immich-api-sharing",
+    "crates/immich-api-discovery",
+    "crates/immich-api-ops",
+    "crates/immich-server",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "AGPL-3.0-or-later"
+
+[workspace.lints.rust]
+unsafe_code = "deny"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+
+[workspace.dependencies]
+# Internal workspace crates
+immich-core = { path = "crates/immich-core" }
+immich-config = { path = "crates/immich-config" }
+immich-db = { path = "crates/immich-db" }
+immich-api-core = { path = "crates/immich-api-core" }
+immich-testkit = { path = "crates/immich-testkit" }
+immich-storage = { path = "crates/immich-storage" }
+immich-media = { path = "crates/immich-media" }
+immich-assets = { path = "crates/immich-assets" }
+immich-ai = { path = "crates/immich-ai" }
+immich-geo = { path = "crates/immich-geo" }
+immich-sharing = { path = "crates/immich-sharing" }
+immich-workflow = { path = "crates/immich-workflow" }
+immich-sync = { path = "crates/immich-sync" }
+immich-api-auth = { path = "crates/immich-api-auth" }
+immich-api-assets = { path = "crates/immich-api-assets" }
+immich-api-sharing = { path = "crates/immich-api-sharing" }
+immich-api-discovery = { path = "crates/immich-api-discovery" }
+immich-api-ops = { path = "crates/immich-api-ops" }
+
+# Async runtime & utilities
+tokio = { version = "1.54.1", features = ["full"] }
+tokio-util = { version = "0.7.20", features = ["io", "rt"] }
+futures = "0.3.34"
+async-trait = "0.1.92"
+bytes = "1.12.2"
+dashmap = "6.2.1"
+
+# HTTP / Web / Realtime / OpenAPI
+axum = { version = "0.8.9", features = ["multipart", "macros", "ws"] }
+axum-extra = { version = "0.12.6", features = ["cookie", "typed-header", "query"] }
+http = "1.4.0"
+tower = { version = "0.5.3", features = ["timeout", "limit", "util"] }
+tower-http = { version = "0.7.1", features = ["cors", "trace", "compression-gzip", "compression-br", "set-header", "limit", "request-id", "propagate-header", "timeout"] }
+socketioxide = { version = "0.18.9", features = ["state", "tracing"] }
+utoipa = { version = "6.0.0", features = ["axum_extras", "chrono", "uuid"] }
+utoipa-axum = "0.3.0"
+utoipa-swagger-ui = { version = "10.0.2", features = ["axum"] }
+governor = "0.10.4"
+reqwest = { version = "0.13.5", default-features = false, features = ["json", "multipart", "stream", "rustls"] }
+
+# Database & Vector
+sqlx = { version = "0.9.1", default-features = false, features = ["runtime-tokio", "tls-rustls", "postgres", "uuid", "chrono", "json", "migrate", "macros"] }
+pgvector = { version = "0.4.2", features = ["sqlx", "serde", "halfvec"] }
+half = { version = "2.7.1", features = ["serde"] }
+
+# Serialization & Types
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+serde_yaml_ng = "0.10.0"
+uuid = { version = "1.29.3", features = ["v4", "v7", "serde"] }
+chrono = { version = "0.4.45", features = ["serde"] }
+thiserror = "2.0.21"
+anyhow = "1.0.102"
+url = { version = "2.5.8", features = ["serde"] }
+mime_guess = "2.0.5"
+regex = "1.12.3"
+globset = "0.4.22"
+
+# Crypto & Auth
+argon2 = "0.6.0"
+sha1 = "0.11.0"
+sha2 = "0.11.3"
+rand = "0.10.4"
+base64 = "0.23.1"
+hex = "0.4.3"
+webauthn-rs = { version = "0.6.2", features = ["danger-allow-state-serialisation"] }
+openidconnect = { version = "4.1.0", default-features = false }
+
+# Storage, Media, Geo, Plugins, Workflow, Email, CLI
+object_store = { version = "0.14.2", features = ["aws", "http"] }
+zip = { version = "9.9.0", default-features = false, features = ["deflate"] }
+image = { version = "0.25.10", default-features = false, features = ["jpeg", "png", "webp", "gif", "bmp", "tiff", "avif"] }
+fast_image_resize = { version = "6.2.0", features = ["image"] }
+thumbhash = "0.1.0"
+kamadak-exif = "0.6.2"
+rstar = "0.14.0"
+extism = "1.41.0"
+cron = "0.17.0"
+notify = "9.0.0"
+lettre = { version = "0.11.24", default-features = false, features = ["tokio1-rustls-tls", "smtp-transport", "builder", "hostname"] }
+clap = { version = "4.6.10", features = ["derive", "env"] }
+
+# Observability
+tracing = "0.1.44"
+tracing-subscriber = { version = "0.3.23", features = ["env-filter", "json", "fmt"] }
